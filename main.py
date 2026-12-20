@@ -15,8 +15,8 @@ _COUNT = _Counts({k: str(k + 1) for k in range(128)})
 
 
 def main():
-    in_dir = posix.environ.get("MAKEFUN_INPUT_DIR") or "/input"
-    out_dir = posix.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    in_dir = (posix.environ.get(b"MAKEFUN_INPUT_DIR") or b"/input").decode()
+    out_dir = (posix.environ.get(b"MAKEFUN_OUTPUT_DIR") or b"/output").decode()
     names = posix.listdir(in_dir)
     name = names[0]
     for candidate in names:
