@@ -15,16 +15,18 @@ _COUNT = _Counts({k: str(k + 1) for k in range(128)})
 
 
 def main():
-    names = posix.listdir("/input")
+    in_dir = posix.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = posix.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    names = posix.listdir(in_dir)
     name = names[0]
     for candidate in names:
         if candidate.endswith(".in"):
             name = candidate
             break
     stem = name[:-3] if name.endswith(".in") else name
-    out_path = "/output/" + stem + ".out"
+    out_path = out_dir + "/" + stem + ".out"
 
-    with open("/input/" + name, "rb") as fh:
+    with open(in_dir + "/" + name, "rb") as fh:
         data = fh.read().rstrip(b"\r\n")
 
     if not data:
